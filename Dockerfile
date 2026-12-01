@@ -7,7 +7,7 @@
 # rebuild is reproducible; Dependabot moves the digest.
 
 # --- build stage ---
-FROM node:22-bookworm-slim@sha256:5ec23b7c622b00547753bc6ffd78085dd868a68aeb41c8e0a1418f033e13d96d AS build
+FROM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS build
 WORKDIR /app
 # Toolchain for node-gyp. better-sqlite3 always runs node-gyp at install (even
 # when it ships a prebuild for the platform, configure needs Python), and
@@ -31,7 +31,7 @@ RUN npm prune --omit=dev \
   && node -e "require('better-sqlite3')(':memory:').prepare('select 1').get()"
 
 # --- runtime stage ---
-FROM node:22-bookworm-slim@sha256:5ec23b7c622b00547753bc6ffd78085dd868a68aeb41c8e0a1418f033e13d96d AS runtime
+FROM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 
